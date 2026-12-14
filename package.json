@@ -1,0 +1,44 @@
+{
+  "name": "mentalhappy-playwright",
+  "version": "1.0.0",
+  "description": "---",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs",
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "npx playwright test",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
+    "test:fresh": "npm run clean && npx playwright test",
+    "test:smoke:fresh": "npm run clean && npx playwright test --grep @smoke",
+
+    "allure:generate": "npx allure-commandline generate --clean -o allure-report allure-results",
+    "allure:open": "npx allure-commandline open allure-report",
+    "allure:report": "npm run allure:generate && npm run allure:open",
+    "allure:fresh": "npm run clean && npx playwright test && npm run allure:report",
+
+    "clean": "node -e \"['test-results','allure-results','allure-report','playwright-report'].forEach(d=>{try{require('fs').rmSync(d,{recursive:true,force:true});console.log('Removed: '+d);}catch(e){}})\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mental-happy/test-automation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mental-happy/test-automation/issues"
+  },
+  "homepage": "https://github.com/mental-happy/test-automation#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.58.2",
+    "@types/node": "^25.3.5",
+    "allure-playwright": "^3.5.0",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1"
+  }
+}

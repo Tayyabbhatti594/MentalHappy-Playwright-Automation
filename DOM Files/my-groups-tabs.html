@@ -1,0 +1,188 @@
+<!--
+  My Groups Page — Tab DOM Reference
+  ====================================
+  DOM-verified: 2026-05-14 (automated capture via Playwright)
+  Auth mapping:
+    leader.json            → has Stripe + groups (cards visible on all tabs)
+    leader_functional.json → no Stripe (empty state on all tabs)
+    member.json            → no joined groups, has following groups
+
+  KEY SELECTORS (used in MyGroupsPage.ts):
+    Filter bar buttons : button[role="button"]  (getByRole 'button' with exact name)
+    Card container     : .group-scroll
+    Group cards        : .group-scroll [data-testid="group-card"]
+    Remove interest    : [aria-label="Remove interest"]
+    Empty state        : getByText('Connect Your Stripe Account')
+-->
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FILTER BAR  (identical across all 4 tabs, all auth states)
+     ═══════════════════════════════════════════════════════════════ -->
+<!--
+  Locator strategy: getByRole('button', { name: '<label>', exact: true })
+  Inactive tab  → css-v5615b  (plain text, no underline indicator)
+  Active tab    → css-16kuc29 (bold/coloured text) + css-1jeia80 (underline bar)
+-->
+<div class="css-1mpygin">
+  <!-- All Groups — inactive state -->
+  <button class="css-rxj6vl">
+    <p class="chakra-text css-v5615b">All Groups</p>
+    <div class="css-de2xuy"></div>
+  </button>
+
+  <!-- My Groups — inactive state -->
+  <button class="css-rxj6vl">
+    <p class="chakra-text css-v5615b">My Groups</p>
+    <div class="css-de2xuy"></div>
+  </button>
+
+  <!-- Joined — inactive state -->
+  <button class="css-rxj6vl">
+    <p class="chakra-text css-v5615b">Joined</p>
+    <div class="css-de2xuy"></div>
+  </button>
+
+  <!-- Following — ACTIVE state (underline indicator visible) -->
+  <button class="css-rxj6vl">
+    <p class="chakra-text css-16kuc29">Following</p>
+    <div class="css-1jeia80"></div>
+  </button>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EMPTY STATE  (all 4 tabs, leader_functional.json)
+     ═══════════════════════════════════════════════════════════════
+  All tabs show the same empty state when no Stripe is connected.
+  Verified selectors:
+    getByText('Connect Your Stripe Account')
+    getByText('Most Requested Groups')
+    getByRole('button', { name: 'Submit your request' })
+-->
+<div class="group-scroll css-o3eqv5">
+  <!-- Connect Stripe banner -->
+  <div class="css-stripe-banner">
+    <p class="chakra-text">Connect Your Stripe Account</p>
+  </div>
+
+  <!-- Most Requested Groups section -->
+  <div class="css-most-requested">
+    <p class="chakra-text">Most Requested Groups</p>
+    <button type="button" class="chakra-button">Submit your request</button>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GROUP CARDS — All Groups / My Groups / Joined tabs
+     (leader.json — has Stripe + active groups)
+     ═══════════════════════════════════════════════════════════════
+  Key structural selectors:
+    Card root  : [data-testid="group-card"]      (role="group")
+    Cover img  : card locator('img').first()
+    Group name : card locator('p').first()        (css-1xm4h1k)
+    Leader info: .css-lwy9ca  → avatar + leader name text
+-->
+<div class="group-scroll css-o3eqv5">
+  <div style="width: 100%;">
+    <div class="css-1mxkqc6">
+
+      <!-- Example card (All Groups / My Groups / Joined) -->
+      <div role="group" data-testid="group-card" class="css-1lgk8q0">
+        <!-- Cover image -->
+        <div class="css-1dmpbs5">
+          <img
+            alt="Group Name"
+            loading="lazy"
+            decoding="async"
+            data-nimg="fill"
+            src="/_next/image?url=...&w=3840&q=75"
+            style="position: absolute; height: 100%; width: 100%; inset: 0px; object-fit: cover; object-position: center center; color: transparent;"
+          >
+        </div>
+
+        <!-- Overlay gradient -->
+        <div class="css-4hdp5t"></div>
+
+        <!-- Card info row -->
+        <div class="css-1wsn0ls">
+          <!-- Group name -->
+          <p class="chakra-text css-1xm4h1k">Group Name</p>
+
+          <div class="css-1lekzkb">
+            <!-- Leader avatar + name -->
+            <div class="css-lwy9ca">
+              <span class="chakra-avatar css-jwh3dn" data-loaded="">
+                <img src="https://..." alt="Leader Name" class="chakra-avatar__img css-3a5bz2">
+              </span>
+              <p class="chakra-text css-u866hg">Leader Name</p>
+            </div>
+
+            <!-- External link icon (navigates to group detail) -->
+            <div class="css-m0xhyq">
+              <svg ... xmlns="http://www.w3.org/2000/svg">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════
+     GROUP CARDS — Following tab
+     (leader.json — has groups in following list)
+     ═══════════════════════════════════════════════════════════════
+  Difference from other tabs: each card has [aria-label="Remove interest"]
+  Selector: page.locator('[aria-label="Remove interest"]').first()
+-->
+<div class="group-scroll css-o3eqv5">
+  <div style="width: 100%;">
+    <div class="css-1mxkqc6">
+
+      <div role="group" data-testid="group-card" class="css-1lgk8q0">
+        <!-- Cover image (same as other tabs) -->
+        <div class="css-1dmpbs5">
+          <img alt="AM Group 1 " loading="lazy" decoding="async" data-nimg="fill"
+            src="/_next/image?url=https%3A%2F%2Fmental-happy.s3.amazonaws.com%2Fstaging%2Fimages%2F93d00a23-6c53-4d65-a62d-4265d926f26f.jpg&w=3840&q=75"
+            style="position: absolute; height: 100%; width: 100%; inset: 0px; object-fit: cover; object-position: center center; color: transparent;">
+        </div>
+
+        <div class="css-4hdp5t"></div>
+
+        <!-- Remove interest action — UNIQUE to Following tab -->
+        <div aria-label="Remove interest" class="css-49fm2p">
+          <p class="chakra-text css-ce8ubp">Remove interest</p>
+        </div>
+
+        <!-- Card info row -->
+        <div class="css-1wsn0ls">
+          <p class="chakra-text css-1xm4h1k">AM Group 1</p>
+          <div class="css-1lekzkb">
+            <div class="css-lwy9ca">
+              <span class="chakra-avatar css-1nhoyad" data-loaded="">
+                <img src="https://mental-happy.s3.amazonaws.com/staging/images/8843c31c-78ed-483d-a063-9d72525562ec.jpg"
+                  alt="Multi_Group Plan" class="chakra-avatar__img css-3a5bz2">
+              </span>
+              <p class="chakra-text css-u866hg">Multi_Group Plan</p>
+            </div>
+            <div class="css-m0xhyq">
+              <svg stroke="currentColor" fill="none" stroke-width="2" viewBox="0 0 24 24"
+                stroke-linecap="round" stroke-linejoin="round" focusable="false"
+                class="chakra-icon css-1gv9jyk" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg">
+                <line x1="7" y1="17" x2="17" y2="7"></line>
+                <polyline points="7 7 17 7 17 17"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
