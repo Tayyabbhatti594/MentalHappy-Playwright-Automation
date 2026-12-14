@@ -91,3 +91,5 @@ allure-results/
 allure-report/
 storage/
 .env
+
+.env
